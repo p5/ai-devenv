@@ -95,3 +95,29 @@ func CamelToSnake(s string) string {
 	}
 	return result.String()
 }
+
+// SnakeToCamel converts a snake_case string to CamelCase.
+// The first letter of each word (separated by underscores) is capitalized.
+// Underscores are removed.
+func SnakeToCamel(s string) string {
+	if s == "" {
+		return ""
+	}
+
+	parts := strings.Split(s, "_")
+	var result strings.Builder
+
+	for _, part := range parts {
+		if part != "" {
+			// Capitalize the first letter of each part, lowercase the rest
+			runes := []rune(part)
+			runes[0] = unicode.ToUpper(runes[0])
+			for i := 1; i < len(runes); i++ {
+				runes[i] = unicode.ToLower(runes[i])
+			}
+			result.WriteString(string(runes))
+		}
+	}
+
+	return result.String()
+}

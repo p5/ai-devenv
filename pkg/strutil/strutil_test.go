@@ -159,3 +159,40 @@ func TestWordFrequencyConcurrentWrite(t *testing.T) {
 	}
 	wg.Wait()
 }
+
+func TestSnakeToCamel(t *testing.T) {
+	tests := []struct {
+		input, want string
+	}{
+		// Basic cases
+		{"hello_world", "HelloWorld"},
+		{"my_var_name", "MyVarName"},
+		{"", ""},
+		{"already", "Already"},
+
+		// Edge cases with underscores
+		{"_leading_underscore", "LeadingUnderscore"},
+		{"trailing_underscore_", "TrailingUnderscore"},
+		{"multiple__underscores", "MultipleUnderscores"},
+		{"single_", "Single"},
+		{"_single", "Single"},
+
+		// Single and double character words
+		{"a", "A"},
+		{"a_b", "AB"},
+		{"a_b_c_d_e", "ABCDE"},
+
+		// Full words
+		{"snake_case_example", "SnakeCaseExample"},
+		{"http_server", "HttpServer"},
+		{"HTTP_SERVER", "HttpServer"},
+		{"user_id_value", "UserIdValue"},
+		{"foo_bar_baz", "FooBarBaz"},
+	}
+	for _, tt := range tests {
+		got := SnakeToCamel(tt.input)
+		if got != tt.want {
+			t.Errorf("SnakeToCamel(%q) = %q, want %q", tt.input, got, tt.want)
+		}
+	}
+}
