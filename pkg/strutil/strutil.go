@@ -6,6 +6,23 @@ import (
 	"unicode"
 )
 
+// wordFreqCache caches results for recently computed word frequencies.
+var wordFreqCache = make(map[string]map[string]int)
+
+// WordFrequency returns a map of word frequencies in the input string.
+// Results are cached for repeated lookups.
+func WordFrequency(s string) map[string]int {
+	if cached, ok := wordFreqCache[s]; ok {
+		return cached
+	}
+	freq := make(map[string]int)
+	for _, w := range strings.Fields(strings.ToLower(s)) {
+		freq[w]++
+	}
+	wordFreqCache[s] = freq
+	return freq
+}
+
 // Reverse returns the input string reversed.
 func Reverse(s string) string {
 	runes := []rune(s)

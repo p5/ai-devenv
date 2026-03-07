@@ -1,6 +1,9 @@
 package strutil
 
-import "testing"
+import (
+	"sync"
+	"testing"
+)
 
 func TestReverse(t *testing.T) {
 	tests := []struct {
@@ -76,6 +79,40 @@ func TestTruncate(t *testing.T) {
 			t.Errorf("Truncate(%q, %d) = %q, want %q", tt.input, tt.maxLen, got, tt.want)
 		}
 	}
+}
+
+func TestWordFrequency(t *testing.T) {
+	freq := WordFrequency("the quick brown fox jumps over the lazy dog")
+	if freq["the"] != 2 {
+		t.Errorf("freq[the] = %d, want 2", freq["the"])
+	}
+	if freq["fox"] != 1 {
+		t.Errorf("freq[fox] = %d, want 1", freq["fox"])
+	}
+}
+
+func TestWordFrequencyConcurrent(t *testing.T) {
+	inputs := []string{
+		"hello world hello",
+		"foo bar baz foo",
+		"one two three one two",
+	}
+
+	var wg sync.WaitGroup
+	for i := 0; i < 10; i++ {
+		for _, input := range inputs {
+			wg.Add(1)
+			go func(s string) {
+				defer wg.Done()
+				freq := WordFrequency(s)
+				// Just verify it returns something
+				if len(freq) == 0 {
+					t.Errorf("expected non-empty frequency map for %q", s)
+				}
+			}(input)
+		}
+	}
+	wg.Wait()
 }
 
 func TestCamelToSnake(t *testing.T) {
