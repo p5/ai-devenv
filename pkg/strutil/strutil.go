@@ -1,0 +1,68 @@
+// Package strutil provides string utility functions.
+package strutil
+
+import (
+	"strings"
+	"unicode"
+)
+
+// Reverse returns the input string reversed.
+func Reverse(s string) string {
+	runes := []rune(s)
+	for i, j := 0, len(runes)-1; i < j; i, j = i+1, j-1 {
+		runes[i], runes[j] = runes[j], runes[i]
+	}
+	return string(runes)
+}
+
+// IsPalindrome reports whether the string reads the same forwards and
+// backwards, ignoring case and non-letter characters.
+func IsPalindrome(s string) bool {
+	var letters []rune
+	for _, r := range s {
+		if unicode.IsLetter(r) {
+			letters = append(letters, unicode.ToLower(r))
+		}
+	}
+	for i, j := 0, len(letters)-1; i < j; i, j = i+1, j-1 {
+		if letters[i] != letters[j] {
+			return false
+		}
+	}
+	return true
+}
+
+// WordCount returns the number of whitespace-separated words in s.
+func WordCount(s string) int {
+	return len(strings.Fields(s))
+}
+
+// Truncate shortens s to maxLen characters, appending "..." if truncated.
+func Truncate(s string, maxLen int) string {
+	if maxLen < 0 {
+		maxLen = 0
+	}
+	if len(s) <= maxLen {
+		return s
+	}
+	if maxLen <= 3 {
+		return s[:maxLen]
+	}
+	return s[:maxLen-3] + "..."
+}
+
+// CamelToSnake converts a CamelCase string to snake_case.
+func CamelToSnake(s string) string {
+	var result strings.Builder
+	for i, r := range s {
+		if unicode.IsUpper(r) {
+			if i > 0 {
+				result.WriteByte('_')
+			}
+			result.WriteRune(unicode.ToLower(r))
+		} else {
+			result.WriteRune(r)
+		}
+	}
+	return result.String()
+}
