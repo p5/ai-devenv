@@ -3,23 +3,35 @@ package strutil
 
 import (
 	"strings"
+	"sync"
 	"unicode"
 )
 
 // wordFreqCache caches results for recently computed word frequencies.
 var wordFreqCache = make(map[string]map[string]int)
 
+// wordFreqMutex protects concurrent access to wordFreqCache.
+var wordFreqMutex sync.RWMutex
+
 // WordFrequency returns a map of word frequencies in the input string.
 // Results are cached for repeated lookups.
 func WordFrequency(s string) map[string]int {
+	wordFreqMutex.RLock()
 	if cached, ok := wordFreqCache[s]; ok {
+		wordFreqMutex.RUnlock()
 		return cached
 	}
+	wordFreqMutex.RUnlock()
+
 	freq := make(map[string]int)
 	for _, w := range strings.Fields(strings.ToLower(s)) {
 		freq[w]++
 	}
+
+	wordFreqMutex.Lock()
 	wordFreqCache[s] = freq
+	wordFreqMutex.Unlock()
+
 	return freq
 }
 
@@ -81,5 +93,29 @@ func CamelToSnake(s string) string {
 			result.WriteRune(r)
 		}
 	}
+	return result.String()
+}
+
+// SnakeToCamel converts a snake_case string to CamelCase.
+// It handles leading underscores gracefully and capitalizes the first letter
+// of each word segment (separated by underscores).
+func SnakeToCamel(s string) string {
+	if s == "" {
+		return s
+	}
+
+	parts := strings.Split(s, "_")
+	var result strings.Builder
+
+	for _, part := range parts {
+		if part == "" {
+			continue
+		}
+		// Capitalize the first character of each part
+		runes := []rune(part)
+		runes[0] = unicode.ToUpper(runes[0])
+		result.WriteString(string(runes))
+	}
+
 	return result.String()
 }
