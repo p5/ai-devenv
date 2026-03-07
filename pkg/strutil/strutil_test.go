@@ -133,3 +133,30 @@ func TestCamelToSnake(t *testing.T) {
 		}
 	}
 }
+
+func TestSnakeToCamel(t *testing.T) {
+	tests := []struct {
+		input, want string
+	}{
+		{"hello_world", "HelloWorld"},
+		{"snake_case_string", "SnakeCaseString"},
+		{"simple", "Simple"},
+		{"", ""},
+		{"a", "A"},
+		{"a_b_c", "ABC"},
+		{"hello__world", "HelloWorld"},
+		{"_hello_world", "HelloWorld"},
+		{"hello_world_", "HelloWorld"},
+		{"_", ""},
+		{"__", ""},
+		{"a_", "A"},
+		{"_a", "A"},
+		{"x_y_z_a_b_c", "XYZABC"},
+	}
+	for _, tt := range tests {
+		got := SnakeToCamel(tt.input)
+		if got != tt.want {
+			t.Errorf("SnakeToCamel(%q) = %q, want %q", tt.input, got, tt.want)
+		}
+	}
+}
