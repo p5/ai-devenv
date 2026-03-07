@@ -1,6 +1,7 @@
 package strutil
 
 import (
+	"strings"
 	"sync"
 	"testing"
 )
@@ -111,6 +112,34 @@ func TestWordFrequencyConcurrent(t *testing.T) {
 				}
 			}(input)
 		}
+	}
+	wg.Wait()
+}
+
+func TestWordFrequencyConcurrentWrite(t *testing.T) {
+	var wg sync.WaitGroup
+	numGoroutines := 50
+
+	// Launch 50 goroutines with different inputs
+	for i := 0; i < numGoroutines; i++ {
+		wg.Add(1)
+		go func(index int) {
+			defer wg.Done()
+			// Each goroutine computes frequency for a unique input
+			// Create strings with repeated "word" separated by spaces
+			words := make([]string, index+1)
+			for j := 0; j < len(words); j++ {
+				words[j] = "word"
+			}
+			input := strings.Join(words, " ")
+			freq := WordFrequency(input)
+
+			// Verify the result is correct
+			expectedCount := index + 1
+			if freq["word"] != expectedCount {
+				t.Errorf("WordFrequency iteration %d: freq[word] = %d, want %d", index, freq["word"], expectedCount)
+			}
+		}(i)
 	}
 	wg.Wait()
 }
