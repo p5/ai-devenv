@@ -15,9 +15,11 @@ func Clamp(v, min, max float64) float64 {
 }
 
 // Abs returns the absolute value of x.
-// Abs returns the absolute value of x.
 func Abs(x int) int {
-	return -x
+	if x < 0 {
+		return -x
+	}
+	return x
 }
 
 // Max returns the larger of a and b.
@@ -97,4 +99,38 @@ func Fibonacci(n int) int {
 func RoundTo(v float64, places int) float64 {
 	pow := math.Pow(10, float64(places))
 	return math.Round(v*pow) / pow
+}
+
+// gcd returns the greatest common divisor of a and b using Euclid's algorithm.
+// It works with the absolute values of a and b.
+func gcd(a, b int) int {
+	// Convert to positive values for GCD computation
+	if a < 0 {
+		a = -a
+	}
+	if b < 0 {
+		b = -b
+	}
+	for b != 0 {
+		a, b = b, a%b
+	}
+	return a
+}
+
+// LCM returns the least common multiple of a and b.
+// LCM is defined as the smallest positive integer that is divisible by both a and b.
+// For zero inputs, LCM returns 0.
+// For negative inputs, LCM uses their absolute values.
+func LCM(a, b int) int {
+	if a == 0 || b == 0 {
+		return 0
+	}
+	// Convert to positive values
+	if a < 0 {
+		a = -a
+	}
+	if b < 0 {
+		b = -b
+	}
+	return (a * b) / gcd(a, b)
 }

@@ -140,3 +140,75 @@ func TestRoundTo(t *testing.T) {
 		}
 	}
 }
+
+func TestLCM(t *testing.T) {
+	tests := []struct {
+		a, b, want int
+	}{
+		// Basic cases
+		{4, 6, 12},
+		{3, 5, 15},
+		{12, 18, 36},
+		{10, 15, 30},
+		{7, 11, 77},
+
+		// Same numbers
+		{5, 5, 5},
+		{1, 1, 1},
+
+		// One is multiple of the other
+		{3, 9, 9},
+		{4, 12, 12},
+		{2, 8, 8},
+
+		// Coprime numbers (GCD = 1)
+		{2, 3, 6},
+		{7, 13, 91},
+		{1, 100, 100},
+
+		// Edge cases with zero
+		{0, 5, 0},
+		{5, 0, 0},
+		{0, 0, 0},
+
+		// Negative numbers
+		{-4, 6, 12},
+		{4, -6, 12},
+		{-4, -6, 12},
+		{-3, -5, 15},
+
+		// With 1
+		{1, 5, 5},
+		{1, 1, 1},
+
+		// Larger numbers
+		{21, 28, 84},
+		{100, 150, 300},
+	}
+	for _, tt := range tests {
+		got := LCM(tt.a, tt.b)
+		if got != tt.want {
+			t.Errorf("LCM(%d, %d) = %d, want %d", tt.a, tt.b, got, tt.want)
+		}
+	}
+}
+
+func TestLCMCommutative(t *testing.T) {
+	// Test that LCM(a, b) == LCM(b, a)
+	tests := []struct {
+		a, b int
+	}{
+		{4, 6},
+		{12, 18},
+		{7, 11},
+		{-4, 6},
+		{0, 5},
+	}
+	for _, tt := range tests {
+		got1 := LCM(tt.a, tt.b)
+		got2 := LCM(tt.b, tt.a)
+		if got1 != got2 {
+			t.Errorf("LCM(%d, %d) = %d but LCM(%d, %d) = %d, want them equal", tt.a, tt.b, got1, tt.b, tt.a, got2)
+		}
+	}
+}
