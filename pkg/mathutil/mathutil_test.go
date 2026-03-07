@@ -140,3 +140,29 @@ func TestRoundTo(t *testing.T) {
 		}
 	}
 }
+
+func TestFactorial(t *testing.T) {
+	tests := []struct {
+		n    int
+		want int
+	}{
+		// Edge cases
+		{0, 1},       // 0! = 1 by definition
+		{1, 1},       // 1! = 1
+		{-1, 1},      // negative numbers return 1
+		{-5, 1},      // negative numbers return 1
+		// Basic cases
+		{2, 2},       // 2! = 2
+		{3, 6},       // 3! = 6
+		{4, 24},      // 4! = 24
+		{5, 120},     // 5! = 120
+		{6, 720},     // 6! = 720
+		{10, 3628800}, // 10! = 3,628,800
+	}
+	for _, tt := range tests {
+		got := Factorial(tt.n)
+		if got != tt.want {
+			t.Errorf("Factorial(%d) = %d, want %d", tt.n, got, tt.want)
+		}
+	}
+}
