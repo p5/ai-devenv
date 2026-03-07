@@ -169,3 +169,36 @@ func TestCamelToSnake(t *testing.T) {
 		}
 	}
 }
+
+func TestSnakeToCamel(t *testing.T) {
+	tests := []struct {
+		input, want string
+	}{
+		// Basic conversions
+		{"hello_world", "HelloWorld"},
+		{"my_var_name", "MyVarName"},
+		{"simple", "Simple"},
+		// Edge cases
+		{"", ""},
+		{"already", "Already"},
+		{"single", "Single"},
+		// Multiple underscores
+		{"a_b_c_d", "ABCD"},
+		// With numbers
+		{"var_1_name", "Var1Name"},
+		// Leading/trailing underscores
+		{"_leading", "Leading"},
+		{"trailing_", "Trailing"},
+		// Multiple consecutive underscores
+		{"double__underscore", "DoubleUnderscore"},
+		// Complex cases
+		{"http_response_code", "HttpResponseCode"},
+		{"get_user_by_id", "GetUserById"},
+	}
+	for _, tt := range tests {
+		got := SnakeToCamel(tt.input)
+		if got != tt.want {
+			t.Errorf("SnakeToCamel(%q) = %q, want %q", tt.input, got, tt.want)
+		}
+	}
+}
