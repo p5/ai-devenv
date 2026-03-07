@@ -100,3 +100,15 @@ func RoundTo(v float64, places int) float64 {
 	pow := math.Pow(10, float64(places))
 	return math.Round(v*pow) / pow
 }
+
+// GCD returns the greatest common divisor of a and b using the Euclidean algorithm.
+// GCD handles negative inputs by working with their absolute values.
+// GCD(0, 0) returns 0.
+func GCD(a, b int) int {
+	a = Abs(a)
+	b = Abs(b)
+	for b != 0 {
+		a, b = b, a%b
+	}
+	return a
+}

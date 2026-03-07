@@ -140,3 +140,43 @@ func TestRoundTo(t *testing.T) {
 		}
 	}
 }
+
+func TestGCD(t *testing.T) {
+	tests := []struct {
+		a, b, want int
+	}{
+		// Basic cases
+		{12, 8, 4},
+		{48, 18, 6},
+		{100, 50, 50},
+		{17, 19, 1},
+		// Commutative property
+		{8, 12, 4},
+		// One is zero
+		{5, 0, 5},
+		{0, 5, 5},
+		{0, 0, 0},
+		// Identical values
+		{42, 42, 42},
+		{1, 1, 1},
+		// One is one
+		{1, 100, 1},
+		{100, 1, 1},
+		// Negative values
+		{-12, 8, 4},
+		{12, -8, 4},
+		{-12, -8, 4},
+		{-48, 18, 6},
+		{48, -18, 6},
+		{-48, -18, 6},
+		// Large numbers
+		{1071, 462, 21},
+		{2520, 1890, 630},
+	}
+	for _, tt := range tests {
+		got := GCD(tt.a, tt.b)
+		if got != tt.want {
+			t.Errorf("GCD(%d, %d) = %d, want %d", tt.a, tt.b, got, tt.want)
+		}
+	}
+}
