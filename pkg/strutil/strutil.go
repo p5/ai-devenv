@@ -94,3 +94,22 @@ func CamelToSnake(s string) string {
 	}
 	return result.String()
 }
+
+// SnakeToCamel converts a snake_case string to CamelCase.
+func SnakeToCamel(s string) string {
+	if s == "" {
+		return ""
+	}
+	var result strings.Builder
+	parts := strings.Split(s, "_")
+	for _, part := range parts {
+		if part == "" {
+			continue
+		}
+		// Capitalize first letter
+		runes := []rune(part)
+		runes[0] = unicode.ToUpper(runes[0])
+		result.WriteString(string(runes))
+	}
+	return result.String()
+}
