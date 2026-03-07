@@ -133,3 +133,29 @@ func TestCamelToSnake(t *testing.T) {
 		}
 	}
 }
+
+func TestWordFrequencyConcurrentWrite(t *testing.T) {
+	// Launch 50 goroutines calling WordFrequency with different inputs simultaneously
+	var wg sync.WaitGroup
+	numGoroutines := 50
+
+	for i := 0; i < numGoroutines; i++ {
+		wg.Add(1)
+		go func(idx int) {
+			defer wg.Done()
+			// Use different inputs to trigger cache writes
+			// Format: "word0", "word1", "word2", etc.
+			input := "word " + string('a'+rune(idx%26))
+			freq := WordFrequency(input)
+			if freq == nil {
+				t.Errorf("WordFrequency returned nil for input %q", input)
+			}
+			// Verify the result is correct (lowercase the first word for checking)
+			expectedWord := "word"
+			if freq[expectedWord] != 1 {
+				t.Errorf("Expected frequency of 1 for %q, got %d", expectedWord, freq[expectedWord])
+			}
+		}(i)
+	}
+	wg.Wait()
+}
