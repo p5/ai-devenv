@@ -95,6 +95,23 @@ func Fibonacci(n int) int {
 	return b
 }
 
+// Factorial returns the factorial of n (n!).
+// For negative numbers, it returns -1.
+// Factorial(0) = 1, Factorial(1) = 1, Factorial(5) = 120, etc.
+func Factorial(n int) int {
+	if n < 0 {
+		return -1
+	}
+	if n == 0 || n == 1 {
+		return 1
+	}
+	result := 1
+	for i := 2; i <= n; i++ {
+		result *= i
+	}
+	return result
+}
+
 // RoundTo rounds v to the given number of decimal places.
 func RoundTo(v float64, places int) float64 {
 	pow := math.Pow(10, float64(places))
