@@ -1,6 +1,7 @@
 package mathutil
 
 import (
+	"fmt"
 	"math"
 	"testing"
 )
@@ -138,5 +139,44 @@ func TestRoundTo(t *testing.T) {
 		if math.Abs(got-tt.want) > 1e-9 {
 			t.Errorf("RoundTo(%v, %d) = %v, want %v", tt.v, tt.places, got, tt.want)
 		}
+	}
+}
+
+func TestFactorial(t *testing.T) {
+	tests := []struct {
+		n    int64
+		want int64
+	}{
+		{0, 1},      // base case: 0! = 1
+		{1, 1},      // 1! = 1
+		{2, 2},      // 2! = 2
+		{3, 6},      // 3! = 6
+		{4, 24},     // 4! = 24
+		{5, 120},    // 5! = 120
+		{10, 3628800},   // 10! = 3,628,800
+		{20, 2432902008176640000}, // 20! = 2,432,902,008,176,640,000
+		{-1, 1},     // negative: should return 1
+		{-5, 1},     // negative: should return 1
+	}
+	for _, tt := range tests {
+		got := Factorial(tt.n)
+		if got != tt.want {
+			t.Errorf("Factorial(%d) = %d, want %d", tt.n, got, tt.want)
+		}
+	}
+}
+
+func TestFactorialOverflow(t *testing.T) {
+	// Test that Factorial panics for n > 20 to prevent overflow
+	tests := []int64{21, 25, 50, 100, 1000}
+	for _, n := range tests {
+		t.Run(fmt.Sprintf("n=%d", n), func(t *testing.T) {
+			defer func() {
+				if r := recover(); r == nil {
+					t.Errorf("Factorial(%d) should panic but didn't", n)
+				}
+			}()
+			Factorial(n)
+		})
 	}
 }
