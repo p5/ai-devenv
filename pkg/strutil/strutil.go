@@ -92,3 +92,28 @@ func CamelToSnake(s string) string {
 	}
 	return result.String()
 }
+
+// SnakeToCamel converts a snake_case string to CamelCase.
+// For example: 'hello_world' -> 'HelloWorld', 'my_var_name' -> 'MyVarName'.
+// Empty strings remain empty. Single words are capitalized.
+func SnakeToCamel(s string) string {
+	if s == "" {
+		return ""
+	}
+
+	parts := strings.Split(s, "_")
+	var result strings.Builder
+
+	for _, part := range parts {
+		if part == "" {
+			continue
+		}
+		// Convert to lowercase, then capitalize the first letter
+		part = strings.ToLower(part)
+		runes := []rune(part)
+		runes[0] = unicode.ToUpper(runes[0])
+		result.WriteString(string(runes))
+	}
+
+	return result.String()
+}
