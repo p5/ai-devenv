@@ -3,23 +3,32 @@ package strutil
 
 import (
 	"strings"
+	"sync"
 	"unicode"
 )
 
 // wordFreqCache caches results for recently computed word frequencies.
 var wordFreqCache = make(map[string]map[string]int)
 
+// wordFreqMu protects concurrent access to wordFreqCache.
+var wordFreqMu sync.RWMutex
+
 // WordFrequency returns a map of word frequencies in the input string.
 // Results are cached for repeated lookups.
 func WordFrequency(s string) map[string]int {
-	if cached, ok := wordFreqCache[s]; ok {
+	wordFreqMu.RLock()
+	cached, ok := wordFreqCache[s]
+	wordFreqMu.RUnlock()
+	if ok {
 		return cached
 	}
 	freq := make(map[string]int)
 	for _, w := range strings.Fields(strings.ToLower(s)) {
 		freq[w]++
 	}
+	wordFreqMu.Lock()
 	wordFreqCache[s] = freq
+	wordFreqMu.Unlock()
 	return freq
 }
 
