@@ -115,6 +115,24 @@ func TestWordFrequencyConcurrent(t *testing.T) {
 	wg.Wait()
 }
 
+func TestWordFrequencyConcurrentWrite(t *testing.T) {
+	// Launch 50 goroutines with different inputs to test concurrent writes
+	var wg sync.WaitGroup
+	for i := 0; i < 50; i++ {
+		wg.Add(1)
+		go func(id int) {
+			defer wg.Done()
+			// Create unique input for each goroutine
+			input := "word" + string(rune('a'+id%26)) + " test" + string(rune('a'+(id+1)%26))
+			freq := WordFrequency(input)
+			if len(freq) == 0 {
+				t.Errorf("goroutine %d: expected non-empty frequency map", id)
+			}
+		}(i)
+	}
+	wg.Wait()
+}
+
 func TestCamelToSnake(t *testing.T) {
 	tests := []struct {
 		input, want string
