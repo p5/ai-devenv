@@ -100,3 +100,29 @@ func RoundTo(v float64, places int) float64 {
 	pow := math.Pow(10, float64(places))
 	return math.Round(v*pow) / pow
 }
+
+// Factorial returns the factorial of n (n!).
+// For non-negative integers, it returns n! = n × (n-1) × ... × 1.
+// For n=0, it returns 1. For negative n, it returns 0.
+//
+// WARNING: Overflow detection - Factorial values fit in int64 only up to n=20.
+// Factorial(20) = 2432902008176640000 (largest safe value).
+// Factorial(21) and higher will overflow int64 and return incorrect results.
+// Callers should not use this function for n > 20.
+func Factorial(n int64) int64 {
+	if n < 0 {
+		return 0
+	}
+	if n == 0 {
+		return 1
+	}
+	// Maximum safe value is 20; prevent overflow
+	if n > 20 {
+		return 0
+	}
+	result := int64(1)
+	for i := int64(2); i <= n; i++ {
+		result *= i
+	}
+	return result
+}

@@ -140,3 +140,45 @@ func TestRoundTo(t *testing.T) {
 		}
 	}
 }
+
+func TestFactorial(t *testing.T) {
+	tests := []struct {
+		n    int64
+		want int64
+	}{
+		{0, 1},
+		{1, 1},
+		{2, 2},
+		{3, 6},
+		{4, 24},
+		{5, 120},
+		{10, 3628800},
+		{20, 2432902008176640000},
+		{-1, 0},
+		{-5, 0},
+	}
+	for _, tt := range tests {
+		got := Factorial(tt.n)
+		if got != tt.want {
+			t.Errorf("Factorial(%d) = %d, want %d", tt.n, got, tt.want)
+		}
+	}
+}
+
+func TestFactorialOverflow(t *testing.T) {
+	// Test overflow scenarios - values > 20 overflow int64
+	tests := []struct {
+		n    int64
+		want int64
+	}{
+		{21, 0},  // Overflows int64, should return 0
+		{22, 0},  // Overflows int64, should return 0
+		{100, 0}, // Overflows int64, should return 0
+	}
+	for _, tt := range tests {
+		got := Factorial(tt.n)
+		if got != tt.want {
+			t.Errorf("Factorial(%d) = %d, want %d (overflow case)", tt.n, got, tt.want)
+		}
+	}
+}
