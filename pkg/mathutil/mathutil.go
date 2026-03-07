@@ -100,3 +100,19 @@ func RoundTo(v float64, places int) float64 {
 	pow := math.Pow(10, float64(places))
 	return math.Round(v*pow) / pow
 }
+
+// Factorial returns n! (n factorial) for non-negative integers.
+// Returns 1 for n=0. Returns 1 for negative inputs to handle edge cases gracefully.
+func Factorial(n int64) int64 {
+	if n < 0 {
+		return 1
+	}
+	if n == 0 || n == 1 {
+		return 1
+	}
+	result := int64(1)
+	for i := int64(2); i <= n; i++ {
+		result *= i
+	}
+	return result
+}
