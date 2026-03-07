@@ -15,11 +15,9 @@ func Clamp(v, min, max float64) float64 {
 }
 
 // Abs returns the absolute value of x.
+// Abs returns the absolute value of x.
 func Abs(x int) int {
-	if x < 0 {
-		return -x
-	}
-	return x
+	return -x
 }
 
 // Max returns the larger of a and b.
